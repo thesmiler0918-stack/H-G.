@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>H ❤️ G</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(180deg, #ffb6c9, #ffdde8);
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        user-select: none;
+    }
+
+    h1 {
+        font-size: 60px;
+        margin-top: 20px;
+        color: #ff003c;
+        text-shadow: 0 0 20px white;
+    }
+
+    #musicBtn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 12px 20px;
+        border: none;
+        background: #ffffffaa;
+        border-radius: 12px;
+        font-size: 20px;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 0 10px #ff7bbf;
+        transition: 0.3s;
+    }
+
+    #buttonLove {
+        margin-top: 40px;
+        padding: 20px 40px;
+        font-size: 28px;
+        border: none;
+        border-radius: 20px;
+        background: white;
+        cursor: pointer;
+        box-shadow: 0 0 10px #ff71a8;
+        transition: transform .2s;
+    }
+    #buttonLove:active {
+        transform: scale(0.9);
+    }
+
+    #poema {
+        margin-top: 40px;
+        font-size: 24px;
+        color: #7a0031;
+        display: none;
+        width: 85%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-bottom: 80px;
+    }
+
+    .falling {
+        position: fixed;
+        top: -60px;
+        font-size: 25px;
+        animation: fall 4s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fade {
+        0% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(2); }
+    }
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn">🎵</button>
+
+<audio id="music" src="musica.mp3"></audio>
+
+<h1>H ❤️ G</h1>
+
+<button id="buttonLove">Clique aqui</button>
+
+<div id="poema">
+    <p>
+        Eu me importo com você de um jeito que nem o tempo entende.
+Porque bastou olhar nos seus olhos pra eu saber
+que existem coisas que a gente não esquece nunca —
+e você é uma delas.
+
+Eu ainda estou esperando por você,
+e vou esperar o tempo que for preciso.
+Porque meu coração sabe que um dia
+o destino vai te trazer até mim.
+
+Sinto saudades suas a cada segundo,
+como se fosse impossível viver sem você.
+Você se tornou o centro da minha vida,
+você é a minha razão de tudo.
+
+E por você, eu faria qualquer coisa.
+Qualquer dificuldade, qualquer risco,
+qualquer noite mal dormida —
+desde que, no final, fosse o seu sorriso me recebendo.
+
+Porque amar você, mesmo de longe,
+sempre vale a pena.
+    </p>
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+const btnMusic = document.getElementById("musicBtn");
+music.volume = 0.4;
+
+btnMusic.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        btnMusic.textContent = "⏸️";
+    } else {
+        music.pause();
+        btnMusic.textContent = "🎵";
+    }
+});
+
+function spawnFalling() {
+    const elemento = document.createElement("div");
+    const itens = ["❤️", "💖", "💕", "💘","🍫","🍕", "H", "G"];
+    elemento.textContent = itens[Math.floor(Math.random() * itens.length)];
+    elemento.classList.add("falling");
+    elemento.style.left = Math.random() * 100 + "vw";
+    elemento.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(elemento);
+
+    setTimeout(() => elemento.remove(), 4000);
+}
+setInterval(spawnFalling, 350);
+
+document.body.addEventListener("click", (e) => {
+
+    if (e.target.id === "buttonLove" || e.target.id === "musicBtn") return;
+
+    const msg = document.createElement("div");
+
+    if (Math.random() <= 0.01) {
+        msg.textContent = "🥭";
+    } else {
+        msg.textContent = "Eu te amo ❤️";
+    }
+
+    msg.style.position = "fixed";
+    msg.style.left = e.clientX + "px";
+    msg.style.top = e.clientY + "px";
+    msg.style.fontSize = "30px";
+    msg.style.animation = "fade 1.6s forwards";
+    msg.style.pointerEvents = "none";
+
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 1600);
+});
+
+document.getElementById("buttonLove").addEventListener("click", () => {
+
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+        heart.textContent = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = (50 + (Math.random() - 0.5) * 40) + "vw";
+        heart.style.top = (50 + (Math.random() - 0.5) * 40) + "vh";
+        heart.style.fontSize = (20 + Math.random() * 40) + "px";
+        heart.style.animation = "fade 1.4s forwards";
+        heart.style.pointerEvents = "none";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1400);
+    }
+
+    setTimeout(() => {
+        document.getElementById("poema").style.display = "block";
+    }, 1200);
+});
+
+</script>
+
+</body>
+</html>
